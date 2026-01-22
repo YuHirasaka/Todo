@@ -7,15 +7,28 @@
 @section('content')
 <!-- 成功アラート -->
 <div class="todo__alert">
-    <div class="todo__alert--success">
-        Todoを作成しました
+    @if (session('success'))
+        <div class="todo__alert--success">
+            {{ session('success') }}
+        </div>
+    @endif
+    <!-- バリデーション -->
+    @if ($errors->any())
+    <div class="todo__alert--error">
+        <ul>
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
+    @endif
 </div>
 
 <!-- Todoコンテンツ -->
 <div class="todo__content">
     <!-- 作成フォーム -->
-    <form class="create-form">
+    <form class="create-form" action="/todos" method="post">
+    @csrf
         <div class="create-form__item">
             <input type="text" class="create-form__item-input" name="content">
         </div>
@@ -33,12 +46,16 @@
                 <th class="todo-table__header">Todo</th>
             </tr>
             <!-- ２行目 -->
+             @foreach ($todos as $todo)
              <tr class="todo-table__row">
                 <td class="todo-table__item">
-                    <form action="" class="update-form">
+                    <form action="/todos/update" method="post" class="update-form">
+                        @method('PATCH')
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $todo->id }}">
                         <!-- Todo内容 -->
                         <div class="update-form__item">
-                            <input type="text" name="content" value="test" class="update-form__item-input">
+                            <input class="update-form__item-input" type="text" name="content" value="{{ $todo->content }}" >
                         </div>
                         <!-- 更新ボタン -->
                         <div class="update-form__button">
@@ -48,33 +65,17 @@
                 </td>
                 <td class="todo-table__item">
                     <!-- 削除ボタン -->
-                    <form action="" class="delete-form">
+                    <form action="/todos/delete" method="post" class="delete-form">
+                        @method('DELETE')
+                        @csrf
                         <div class="delete-form__button">
+                            <input type="hidden" name="id" value="{{ $todo->id }}">
                             <button class="delete-form__button-submit" type="submit">削除</button>
                         </div>
                     </form>
                 </td>
             </tr>
-            <!-- ３行目 -->
-            <tr class="todo-table__row">
-                <td class="todo-table__item">
-                    <form action="" class="update-form">
-                        <div class="update-form__item">
-                            <input type="text" class="update-form__item-input" name="content" value="test2">
-                        </div>
-                        <div class="update-form__button">
-                            <button class="update-form__button-submit" type="submit">更新</button>
-                        </div>
-                    </form>
-                </td>
-                <td class="todo-table__item">
-                    <form action="" class="delete-form">
-                        <div class="delete-form__button">
-                            <button class="delete-form__button-submit" type="submit">削除</button>
-                        </div>
-                    </form>
-                </td>
-            </tr>
+            @endforeach
         </table>
     </div>
 </div>

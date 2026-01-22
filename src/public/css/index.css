@@ -5,6 +5,16 @@
     color: #0f5132;
     padding: 10px 30px;
 }
+.todo__alert--error {
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+    color: #842029;
+    padding: 0;
+}
+.todo__alert--error ul {
+    margin: 0;
+    padding: 10px 30px;
+}
 /* Todoコンテンツ */
 .todo__content {
     max-width: 1230px;
@@ -71,6 +81,7 @@
 }
 .update-form__item {
     width: 80%;
+    line-height: 50%;
 }
 .update-form__item-input {
     width: 100%;
